@@ -424,16 +424,8 @@ const CONFIG = {
   secretToast: "已收下 · 你的小鸡蛋已上线"
 };
 
-/* 菜品：真实美团绵阳订单去重38项（2026-11-22至12-26），按店铺分类（cat=店铺，en=品类）；price为亲亲价（按点单次数），img待真实订单截图，留空显示占位 */
+/* 菜品：真实美团绵阳订单去重34项（2026-11-22至12-26），按店铺分类（cat=店铺，en=品类）；price为亲亲价（按点单次数），img待真实订单截图，留空显示占位 */
 const DISHES = [
-  { id:"d17", cat:"麦当劳", tag:"点了2次", name:"板烧麦满分单人餐", en:"西式快餐", price:3, img:"",
-    items:["点了2次", "最近 2026-12-16", "整单实付 ¥23.9"], note:"点过两次，下次还想点就点它。" },
-  { id:"d20", cat:"麦当劳", tag:"点了2次", name:"四层牛肉吉士堡三件套", en:"西式快餐", price:3, img:"",
-    items:["点了2次", "最近 2026-11-28", "整单实付 ¥45.3"], note:"点过两次，下次还想点就点它。" },
-  { id:"d18", cat:"麦当劳", name:"大堡口福四件套（培根芝士双牛堡）", en:"西式快餐", price:2, img:"",
-    items:["点了1次", "最近 2026-12-07", "整单实付 ¥39.8"], note:"那天点过一次，先记在这里。" },
-  { id:"d19", cat:"麦当劳", name:"好好吃饭一人食（板烧鸡腿堡）", en:"西式快餐", price:2, img:"",
-    items:["点了1次", "最近 2026-12-03", "整单实付 ¥42.8"], note:"那天点过一次，先记在这里。" },
   { id:"d31", cat:"叁拾面包", tag:"点了3次", name:"开心果奶油号角", en:"面包甜品", price:4, img:"kaixinguo-naiyou-haojiao",
     items:["点了3次", "最近 2026-12-16", "整单实付 ¥30.0–46.5（整单）"], note:"点过三次了，是她会再想起的那种。" },
   { id:"d34", cat:"叁拾面包", tag:"点了2单共3份", name:"柑橘柠檬奶油号角", en:"面包甜品", price:4, img:"ganju-ningmeng-naiyou-haojiao",
@@ -508,7 +500,7 @@ const IMAGES = {"xiangla-dahuajia": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
 
 /* ================= 以下是程序逻辑，一般不用改 ================= */
 const KEY = "touwei-menu-v1";
-const CATS = ["全部菜品", "麦当劳", "叁拾面包", "舟山海鲜", "重庆御首牛肉面", "重庆豌杂面庄", "瑞幸咖啡", "霸王茶姬", "海底捞·下饭火锅菜", "福溪", "袁记云饺", "雪宝鲜作", "聚丰源丰谷凉菜", "二姑婆的圆子汤", "鲜芋仙", "陈胖哥手擀面", "汉堡王", "茉莉奶白", "贵州刘家羊肉粉", "AlwaysBurger", "正宗富顺豆花", "王春春鸡汤饭"];
+const CATS = ["全部菜品", "叁拾面包", "舟山海鲜", "重庆御首牛肉面", "重庆豌杂面庄", "瑞幸咖啡", "霸王茶姬", "海底捞·下饭火锅菜", "福溪", "袁记云饺", "雪宝鲜作", "聚丰源丰谷凉菜", "二姑婆的圆子汤", "鲜芋仙", "陈胖哥手擀面", "汉堡王", "茉莉奶白", "贵州刘家羊肉粉", "AlwaysBurger", "正宗富顺豆花", "王春春鸡汤饭"];
 const ICON = {
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg>',
