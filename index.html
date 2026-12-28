@@ -143,6 +143,27 @@ body.has-cart .phone{padding-bottom:calc(100px + var(--safe-b))}
 .stepper.big svg{width:15px;height:15px}
 .stepper.big span{font-size:17px;min-width:22px}
 
+/* ---------- 餐厅卡片（首页） ---------- */
+.shopcard{position:relative;display:flex;gap:14px;padding:16px;cursor:pointer}
+.shopcard + .shopcard{border-top:1px solid var(--line)}
+.shopcard:active{background:rgba(77,33,34,.035)}
+.collage{flex:none;width:126px;height:126px;border-radius:var(--radius);overflow:hidden;display:grid;gap:2px;background:#E8E3D6;box-shadow:0 1px 3px rgba(60,45,30,.18)}
+.collage.n1{grid-template-columns:1fr}
+.collage.n2{grid-template-columns:1fr 1fr}
+.collage.n3{grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr}
+.collage.n3 > :first-child{grid-row:1 / span 2}
+.collage > div{overflow:hidden;min-height:0}
+.shopcard .info .meta{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.shopcard .info .meta span{padding:2.5px 8px;border-radius:999px;background:rgba(77,33,34,.08);color:var(--wine);font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.shopcard .go{flex:none;align-self:center;color:var(--ink3);font-size:20px;line-height:1}
+.sect{padding:16px 16px 2px;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--ink3)}
+.shophead{display:flex;align-items:center;gap:10px;padding:14px 16px 4px}
+.shophead .back{flex:none;display:flex;align-items:center;gap:2px;padding:6px 12px 6px 8px;border:1.5px solid var(--wine);border-radius:999px;color:var(--wine);font-size:13.5px;font-weight:800;background:rgba(255,253,246,.7)}
+.shophead .back:active{transform:scale(.97)}
+.shophead .t{min-width:0}
+.shophead .t h2{margin:0;font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shophead .t p{margin:2px 0 0;font-size:12.5px;color:var(--ink3)}
+
 /* ---------- 列表状态 ---------- */
 .empty{padding:54px 24px;text-align:center;color:var(--ink3);font-size:14px;line-height:1.8}
 .empty b{display:block;color:var(--ink2);font-size:15.5px;margin-bottom:4px}
@@ -349,10 +370,10 @@ body.shot .sheet,body.shot .cartbar,body.shot .overlay,body.shot .toast{display:
   <div class="ribbon" id="ribbon"></div>
 
   <div class="headline">
-    <h1>堂食菜单</h1>
+    <h1 id="headTitle">餐厅</h1>
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16.2 16.2 20.5 20.5"/></svg>
-      <input id="q" type="search" placeholder="搜索菜品" autocomplete="off">
+      <input id="q" type="search" placeholder="搜菜 / 店" autocomplete="off">
     </label>
   </div>
 
@@ -430,7 +451,7 @@ const CONFIG = {
   secretToast: "已收下 · 你的小鸡蛋已上线"
 };
 
-/* 菜品：真实美团绵阳订单去重34项（2026-11-22至12-26），按店铺分类（cat=店铺，en=品类）；price为亲亲价（按点单次数），img待真实订单截图，留空显示占位 */
+/* 菜品：真实美团绵阳订单去重33项（2026-11-22至12-26），cat=店铺，en=品类；首页按餐厅展示，tab按品类；price为亲亲价（按点单次数） */
 const DISHES = [
   { id:"d31", cat:"叁拾面包", tag:"点了3次", name:"开心果奶油号角", en:"面包甜品", price:4, img:"kaixinguo-naiyou-haojiao",
     items:["点了3次", "最近 2026-12-16", "整单实付 ¥30.0–46.5（整单）"], note:"点过三次了，是她会再想起的那种。" },
@@ -504,14 +525,15 @@ const IMAGES = {"xiangla-dahuajia": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
 
 /* ================= 以下是程序逻辑，一般不用改 ================= */
 const KEY = "touwei-menu-v1";
-const CATS = ["全部菜品", "叁拾面包", "舟山海鲜", "重庆御首牛肉面", "重庆豌杂面庄", "瑞幸咖啡", "霸王茶姬", "海底捞·下饭火锅菜", "福溪", "袁记云饺", "雪宝鲜作", "聚丰源丰谷凉菜", "二姑婆的圆子汤", "鲜芋仙", "陈胖哥手擀面", "汉堡王", "茉莉奶白", "AlwaysBurger", "正宗富顺豆花", "王春春鸡汤饭"];
+const CATS = ["全部", "中式炒菜/汤饭", "面/粉/饺", "西式快餐", "茶饮咖啡", "面包甜品"];
+const SHOP_ORDERS = {"叁拾面包":5,"舟山海鲜":4,"重庆御首牛肉面":4,"重庆豌杂面庄":3,"瑞幸咖啡":2,"霸王茶姬":2,"海底捞·下饭火锅菜":2,"福溪":2,"袁记云饺":2,"雪宝鲜作":2};
 const ICON = {
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg>',
   heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.8 4.5 6.4 4.5c2 0 3.6 1 5.6 3 2-2 3.6-3 5.6-3 3.6 0 5.5 3.7 4 7.2C19.5 16.4 12 21 12 21z"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>'
 };
-const state = { cat:CATS[0], q:"", cart:{}, note:"", order:null };
+const state = { cat:CATS[0], shop:null, q:"", cart:{}, note:"", order:null };
 const $ = (s, r=document) => r.querySelector(s);
 const dishById = id => DISHES.find(d => d.id === id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -561,36 +583,90 @@ function renderTabs(){
   const on = $("#tabs button.on");
   if(on) on.scrollIntoView({block:"nearest", inline:"nearest", behavior:"smooth"});
 }
-function visibleDishes(){
-  const q = state.q.trim().toLowerCase();
-  return DISHES.filter(d => {
-    const catOk = state.cat === CATS[0] || d.cat === state.cat;
-    if(!catOk) return false;
-    if(!q) return true;
-    return (d.name + " " + d.cat + " " + d.en + " " + d.items.join(" ")).toLowerCase().includes(q);
-  });
-}
 const SHOP_PALETTE = ["linear-gradient(145deg,#7B2F31,#4D2122)","linear-gradient(145deg,#9A6A3A,#6E4A26)","linear-gradient(145deg,#A85B2A,#7A3E1C)","linear-gradient(145deg,#5C6B4C,#3E4A33)","linear-gradient(145deg,#B07D4F,#835C36)","linear-gradient(145deg,#6E4A5E,#4A2F3F)","linear-gradient(145deg,#4C5E6B,#33424E)","linear-gradient(145deg,#8A4A3A,#5E2F24)"];
 function shopColor(shop){ let h=0; for(const ch of shop) h=(h*31+ch.codePointAt(0))>>>0; return SHOP_PALETTE[h%SHOP_PALETTE.length]; }
 function dishPic(d){
   if(d.img && IMAGES[d.img]) return `<img src="${IMAGES[d.img]}" alt="${esc(d.name)}">`;
   return `<div class="noimg" style="background:${shopColor(d.cat)}"><span>${esc(d.name.slice(0,1))}</span><small>图片待补</small></div>`;
 }
-function renderList(){
-  const arr = visibleDishes();
-  if(!arr.length){
-    $("#list").innerHTML = `<div class="empty"><b>没有这道菜</b>可以在下单时写在备注里，主厨给你现做</div>`;
-    return;
+function dishCount(d){
+  const m = (d.items[0] || "").match(/点了(\d+)次/);
+  if(m) return +m[1];
+  const m2 = (d.items[0] || "").match(/点了(\d+)单/);
+  return m2 ? +m2[1] : 1;
+}
+function shops(){
+  const map = new Map();
+  for(const d of DISHES){
+    if(!map.has(d.cat)) map.set(d.cat, []);
+    map.get(d.cat).push(d);
   }
-  $("#list").innerHTML = arr.map(d => `
+  return [...map.entries()]
+    .map(([name, dishes]) => ({ name, dishes, orders: SHOP_ORDERS[name] || 1 }))
+    .sort((a, b) => b.orders - a.orders || b.dishes.length - a.dishes.length);
+}
+function dishCard(d, showShop){
+  return `
     <article class="card" data-open="${d.id}">
       <div class="thumb">${dishPic(d)}${d.tag ? `<span class="tag">${esc(d.tag)}</span>` : ""}</div>
       <div class="info">
         <h3>${esc(d.name)}</h3>
-        <p class="en">${esc(d.en)}</p>
+        <p class="en">${showShop ? esc(d.cat) + " · " : ""}${esc(d.en)}</p>
         <div class="row">${priceHTML(d)}<span data-step="${d.id}">${stepHTML(d.id)}</span></div>
       </div>
-    </article>`).join("");
+    </article>`;
+}
+function renderShops(){
+  $("#headTitle").textContent = "餐厅";
+  $("#list").innerHTML = `<div class="sect">她常点的店 · 点进去挑菜</div>` + shops().map(sh => {
+    const top = [...sh.dishes].sort((a, b) => dishCount(b) - dishCount(a)).slice(0, 3);
+    const collage = top.map(d => `<div>${dishPic(d)}</div>`).join("");
+    const names = top.map(d => d.name).join(" · ");
+    return `
+    <article class="shopcard" data-shop="${esc(sh.name)}">
+      <div class="collage n${top.length}">${collage}</div>
+      <div class="info">
+        <h3>${esc(sh.name)}</h3>
+        <div class="meta"><span>点过 ${sh.orders} 单</span><span>${sh.dishes.length} 道菜</span>${sh.orders >= 3 ? "<span>常点</span>" : ""}</div>
+        <p class="en">${esc(names)}</p>
+      </div>
+      <span class="go">›</span>
+    </article>`;
+  }).join("");
+}
+function renderDishes(arr, title, showShop, headHTML){
+  $("#headTitle").textContent = title;
+  if(!arr.length){
+    $("#list").innerHTML = (headHTML || "") + `<div class="empty"><b>没有这道菜</b>可以在下单时写在备注里，主厨给你现做</div>`;
+    return;
+  }
+  $("#list").innerHTML = (headHTML || "") + arr.map(d => dishCard(d, showShop)).join("");
+}
+function renderList(){
+  const q = state.q.trim().toLowerCase();
+  if(q){
+    const arr = DISHES.filter(d =>
+      (d.name + " " + d.cat + " " + d.en + " " + d.items.join(" ")).toLowerCase().includes(q));
+    renderDishes(arr, "搜索", true);
+    return;
+  }
+  if(state.shop){
+    const sh = shops().find(x => x.name === state.shop);
+    if(sh){
+      const head = `<div class="shophead">
+        <button class="back" data-back>‹ 餐厅</button>
+        <div class="t"><h2>${esc(sh.name)}</h2><p>点过 ${sh.orders} 单 · ${sh.dishes.length} 道菜</p></div>
+      </div>`;
+      renderDishes(sh.dishes, sh.name, false, head);
+      return;
+    }
+    state.shop = null;
+  }
+  if(state.cat !== CATS[0]){
+    renderDishes(DISHES.filter(d => d.en === state.cat), state.cat, true);
+    return;
+  }
+  renderShops();
 }
 function syncSteps(id){
   document.querySelectorAll(`[data-step="${id}"]`).forEach(el => { el.innerHTML = stepHTML(id); });
@@ -720,7 +796,7 @@ function openDetail(id){
     <div class="pic">${dishPic(d)}${d.tag ? `<span class="tag">${esc(d.tag)}</span>` : ""}</div>
     <div class="in">
       <h2>${esc(d.name)}</h2>
-      <p class="en">${esc(d.en)}</p>
+      <p class="en">${esc(d.cat)} · ${esc(d.en)}</p>
       <div class="label">点 单 记 录</div>
       <div class="chips">${d.items.map(i => `<span>${esc(i)}</span>`).join("")}</div>
       <div class="note">${esc(d.note)}<i>—— 点单小记</i></div>
@@ -785,7 +861,9 @@ function bind(){
     const b = e.target.closest("button[data-cat]");
     if(!b) return;
     state.cat = b.dataset.cat;
+    state.shop = null;
     renderTabs(); renderList();
+    window.scrollTo({top:0});
   });
   $("#tabs").addEventListener("wheel", e => {
     const el = e.currentTarget;
@@ -799,6 +877,19 @@ function bind(){
   $("#list").addEventListener("click", e => {
     const act = e.target.closest("[data-act]");
     if(act){ change(act.dataset.id, act.dataset.act === "inc" ? 1 : -1); return; }
+    if(e.target.closest("[data-back]")){
+      state.shop = null;
+      renderList();
+      window.scrollTo({top:0});
+      return;
+    }
+    const shopCard = e.target.closest("[data-shop]");
+    if(shopCard){
+      state.shop = shopCard.dataset.shop;
+      renderList();
+      window.scrollTo({top:0});
+      return;
+    }
     const card = e.target.closest("[data-open]");
     if(card) openDetail(card.dataset.open);
   });
